@@ -9,8 +9,13 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - run: unzip -o MineGame.zip && mvn -B -f MineGame/pom.xml package
+      - name: Build
+        run: |
+          for z in $(find . -iname "*.zip"); do unzip -o "$z"; done
+          POM=$(find . -name pom.xml | head -1)
+          echo "Using $POM"
+          mvn -B -f "$POM" package
       - uses: actions/upload-artifact@v4
         with:
           name: MineGame
-          path: MineGame/target/MineGame.jar
+          path: '**/target/MineGame.jar'
