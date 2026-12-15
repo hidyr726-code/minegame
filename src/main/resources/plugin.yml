@@ -1,0 +1,11 @@
+name: MineGame
+version: '1.0'
+main: mg.Main
+api-version: '1.21'
+commands:
+  mg:
+    description: MineGame
+    usage: /mg help
+permissions:
+  minegame.admin:
+    default: op
